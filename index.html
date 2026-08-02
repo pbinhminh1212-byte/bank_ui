@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+  >
+
+  <meta name="theme-color" content="#f8f9fc">
+
+  <title>Bank UI Demo</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- MÀN HÌNH NHẬP PIN -->
+  <section id="pin-screen" class="pin-screen">
+
+    <button
+      id="pin-close-button"
+      class="pin-close-button"
+      type="button"
+      aria-label="Đóng"
+    ></button>
+
+    <div id="pin-main" class="pin-main">
+
+      <div class="pin-logo">
+        <span class="logo-piece logo-top"></span>
+        <span class="logo-piece logo-left"></span>
+        <span class="logo-piece logo-right"></span>
+      </div>
+
+      <h1 class="pin-title">
+        Vui lòng nhập mã PIN
+      </h1>
+
+      <div id="pin-boxes" class="pin-boxes">
+
+        <div class="pin-box active">
+          <span class="pin-dot"></span>
+        </div>
+
+        <div class="pin-box">
+          <span class="pin-dot"></span>
+        </div>
+
+        <div class="pin-box">
+          <span class="pin-dot"></span>
+        </div>
+
+        <div class="pin-box">
+          <span class="pin-dot"></span>
+        </div>
+
+        <div class="pin-box">
+          <span class="pin-dot"></span>
+        </div>
+
+        <div class="pin-box">
+          <span class="pin-dot"></span>
+        </div>
+
+      </div>
+
+      <p id="pin-error" class="pin-error"></p>
+
+      <button
+        id="forgot-pin-button"
+        class="forgot-pin-button"
+        type="button"
+      >
+        Quên PIN?
+      </button>
+
+      <input
+        id="pin-input"
+        class="pin-hidden-input"
+        type="tel"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="6"
+        autocomplete="off"
+      >
+
+      <button
+        id="fingerprint-button"
+        class="fingerprint-button"
+        type="button"
+        aria-label="Đăng nhập bằng vân tay"
+      >
+
+        <span class="fingerprint-frame">
+
+          <span class="fingerprint-corner corner-tl"></span>
+          <span class="fingerprint-corner corner-tr"></span>
+          <span class="fingerprint-corner corner-bl"></span>
+          <span class="fingerprint-corner corner-br"></span>
+
+          <span class="fingerprint-lines"></span>
+
+        </span>
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- ỨNG DỤNG CHÍNH -->
+  <section id="bank-app" class="bank-app hidden">
+
+    <main class="screen-container">
+
+      <!-- TRANG CHỦ -->
+      <section
+        class="app-screen active-screen"
+        data-screen="home"
+      >
+
+        <div class="screen-scroll">
+
+          <header class="home-header">
+
+            <div class="avatar">
+              <div class="avatar-head"></div>
+              <div class="avatar-body"></div>
+            </div>
+
+            <div class="welcome-text">
+              <span>Xin chào,</span>
+              <strong>Phạm Bình Minh!</strong>
+            </div>
+
+            <button
+              class="header-icon-button demo-action"
+              type="button"
+              aria-label="Tìm kiếm"
+            >
+              <span class="search-icon"></span>
+            </button>
+
+            <button
+              class="header-icon-button demo-action"
+              type="button"
+              aria-label="Thông báo"
+            >
+              <span class="bell-shape"></span>
+              <span class="notification-dot"></span>
+            </button>
+
+          </header>
+
+
+          <section class="balance-banner">
+
+            <div class="account-number">
+              •••• 1814
+            </div>
+
+            <div class="balance-label">
+              Số dư khả dụng
+            </div>
+
+            <div class="balance-row">
+
+              <strong
+                id="home-balance"
+                class="large-balance"
+              >
+                65,000,000 đ
+              </strong>
+
+              <button
+                id="balance-visibility"
+                class="eye-button"
+                type="button"
+                aria-label="Ẩn số dư"
+              >
+                <span class="eye-icon"></span>
+              </button>
+
+            </div>
+
+            <div class="balance-actions">
+
+              <button
+                class="outline-action demo-action"
+                type="button"
+              >
+                Chuyển tiền
+              </button>
+
+              <button
+                class="outline-action demo-action"
+                type="button"
+              >
+                Quét QR
+              </button>
+
+              <button
+                class="round-action demo-action"
+                type="button"
+              >
+                •••
+              </button>
+
+            </div>
+
+          </section>
+
+
+          <div class="page-content">
+
+            <section class="white-card spending-card">
+
+              <div class="card-title-row">
+                <h2>Cập nhật chi tiêu</h2>
+                <span class="arrow-right">›</span>
+              </div>
+
+              <div class="spending-progress">
+                <span class="progress-red"></span>
+                <span class="progress-green"></span>
+              </div>
+
+              <div class="spending-info">
+                <span>Từ 1/6 - 31/8</span>
+                <strong>1,104,100 đ</strong>
+              </div>
+
+            </section>
+
+
+            <section class="white-card favorite-card">
+
+              <div class="card-title-row">
+                <h2>Tính năng yêu thích</h2>
+                <span class="filter-symbol">☷</span>
+              </div>
+
+              <div class="feature-grid">
+
+                <button
+                  class="feature-item demo-action"
+                  type="button"
+                >
+                  <span class="feature-icon">▣</span>
+
+                  <span>
+                    Tiết kiệm
+                    <br>
+                    mục tiêu
+                  </span>
+                </button>
+
+                <button
+                  class="feature-item demo-action"
+                  type="button"
+                >
+                  <span class="feature-icon">ϟ</span>
+
+                  <span>
+                    Thanh toán
+                    <br>
+                    tiền điện
+                  </span>
+                </button>
+
+                <button
+                  class="feature-item demo-action"
+                  type="button"
+                >
+                  <span class="feature-icon">≈</span>
+
+                  <span>
+                    Thanh toán
+                    <br>
+                    tiền nước
+                  </span>
+                </button>
+
+              </div>
+
+            </section>
+
+
+            <section class="white-card transaction-card">
+
+              <div class="card-title-row">
+                <h2>Giao dịch gần đây</h2>
+                <span class="refresh-symbol">↻</span>
+              </div>
+
+              <div id="recent-transactions"></div>
+
+            </section>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- TÀI KHOẢN -->
+      <section
+        class="app-screen"
+        data-screen="accounts"
+      >
+
+        <div class="screen-scroll normal-page-scroll">
+
+          <div class="large-page-header">
+            <h1>Tài khoản</h1>
+          </div>
+
+          <div class="account-page-content">
+
+            <section class="white-card asset-card">
+
+              <div>
+                <span class="asset-label">
+                  Tổng tài sản
+                </span>
+
+                <strong class="asset-value">
+                  65,000,000 đ
+                </strong>
+              </div>
+
+              <div class="asset-chart"></div>
+
+              <button
+                class="asset-details demo-action"
+                type="button"
+              >
+                <span>Xem chi tiết</span>
+                <span>›</span>
+              </button>
+
+            </section>
+
+
+            <div class="segmented-tabs">
+
+              <button
+                class="segment-button active-segment"
+                data-account-tab="payment"
+                type="button"
+              >
+                Tài khoản
+              </button>
+
+              <button
+                class="segment-button"
+                data-account-tab="saving"
+                type="button"
+              >
+                Tiết kiệm
+              </button>
+
+              <button
+                class="segment-button"
+                data-account-tab="credit"
+                type="button"
+              >
+                Thẻ tín dụng
+              </button>
+
+            </div>
+
+
+            <section class="white-card account-item-card demo-action">
+
+              <div class="small-product-icon">
+                ▰
+              </div>
+
+              <div class="account-item-text">
+
+                <span>
+                  Tài khoản •••• 1814
+                </span>
+
+                <strong>
+                  65,000,000 đ
+                </strong>
+
+              </div>
+
+              <span class="arrow-right">
+                ›
+              </span>
+
+            </section>
+
+
+            <section class="white-card high-interest-card">
+
+              <div class="high-interest-main">
+
+                <div class="small-product-icon">
+                  ▥
+                </div>
+
+                <div class="high-interest-text">
+
+                  <span>
+                    Tài khoản Siêu Lợi Suất
+                  </span>
+
+                  <strong>
+                    Sinh lời mỗi ngày 6.0%
+                  </strong>
+
+                </div>
+
+                <span class="hot-badge">
+                  Hot
+                </span>
+
+              </div>
+
+              <button
+                class="activation-button demo-action"
+                type="button"
+              >
+                Kích hoạt ngay để tối ưu dòng tiền
+              </button>
+
+            </section>
+
+            <div class="account-spacer"></div>
+
+          </div>
+
+        </div>
+
+        <button
+          class="floating-button demo-action"
+          type="button"
+        >
+          +
+        </button>
+
+      </section>
+
+
+      <!-- GIAO DỊCH -->
+      <section
+        class="app-screen"
+        data-screen="transactions"
+      >
+
+        <div class="screen-scroll normal-page-scroll">
+
+          <div class="large-page-header transaction-header">
+
+            <h1>Giao dịch</h1>
+
+            <label class="search-box">
+
+              <span class="search-small">
+                ⌕
+              </span>
+
+              <input
+                type="search"
+                placeholder="Nhập tên dịch vụ, người thụ hưởng..."
+              >
+
+            </label>
+
+          </div>
+
+          <div
+            id="transaction-groups"
+            class="transaction-page-content"
+          ></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- THẺ -->
+      <section
+        class="app-screen"
+        data-screen="cards"
+      >
+
+        <div class="screen-scroll normal-page-scroll">
+
+          <div class="large-page-header card-page-header">
+
+            <h1>Thẻ</h1>
+
+            <span class="gift-icon">
+              ▣
+            </span>
+
+          </div>
+
+          <div class="card-page-content">
+
+            <section class="white-card payment-card-section">
+
+              <h2>Thẻ thanh toán</h2>
+
+              <div class="payment-card-row demo-action">
+
+                <div class="mini-card">
+                  <small>Platinum Card</small>
+                  <strong>VIB*</strong>
+                  <span>VISA</span>
+                </div>
+
+                <div class="payment-card-text">
+
+                  <span>
+                    VIB Platinum Card
+                  </span>
+
+                  <strong>
+                    65,000,000 đ
+                  </strong>
+
+                </div>
+
+                <span class="arrow-right">
+                  ›
+                </span>
+
+              </div>
+
+            </section>
+
+
+            <section class="credit-banner demo-action">
+
+              <div class="credit-banner-text">
+
+                <strong>
+                  Mở thẻ tín dụng
+                </strong>
+
+                <span>
+                  Hoàn tiền đến 9%
+                </span>
+
+                <div class="slider-indicator">
+                  <span class="active-dot"></span>
+                  <span></span>
+                </div>
+
+              </div>
+
+              <div class="mock-credit-card">
+                <strong>VIB*</strong>
+                <span>ONE</span>
+              </div>
+
+            </section>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- KHÁC -->
+      <section
+        class="app-screen"
+        data-screen="more"
+      >
+
+        <div class="screen-scroll normal-page-scroll">
+
+          <div class="large-page-header">
+            <h1>Khác</h1>
+          </div>
+
+          <div
+            id="more-page-content"
+            class="more-page-content"
+          ></div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- THANH ĐIỀU HƯỚNG -->
+    <nav class="bottom-navigation">
+
+      <button
+        class="nav-item active-nav"
+        data-target="home"
+        type="button"
+      >
+        <span class="nav-indicator"></span>
+        <span class="nav-icon">⌂</span>
+        <span class="nav-label">Trang chủ</span>
+      </button>
+
+      <button
+        class="nav-item"
+        data-target="accounts"
+        type="button"
+      >
+        <span class="nav-indicator"></span>
+        <span class="nav-icon">♟</span>
+        <span class="nav-label">Tài khoản</span>
+      </button>
+
+      <button
+        class="nav-item"
+        data-target="transactions"
+        type="button"
+      >
+        <span class="nav-indicator"></span>
+        <span class="nav-icon">⇄</span>
+        <span class="nav-label">Giao dịch</span>
+      </button>
+
+      <button
+        class="nav-item"
+        data-target="cards"
+        type="button"
+      >
+        <span class="nav-indicator"></span>
+        <span class="nav-icon">▰</span>
+        <span class="nav-label">Thẻ</span>
+      </button>
+
+      <button
+        class="nav-item"
+        data-target="more"
+        type="button"
+      >
+        <span class="nav-indicator"></span>
+        <span class="nav-icon">•••</span>
+        <span class="nav-label">Khác</span>
+      </button>
+
+    </nav>
+
+  </section>
+
+
+  <div id="toast" class="toast"></div>
+
+
+  <script src="app.js"></script>
+
+</body>
+</html>
